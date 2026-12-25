@@ -1,0 +1,177 @@
+/* Nur in der Android-App geladen. .mobile = Bedienung mit dem Finger, .phone = Aufbau für kleine Bildschirme. */
+.mobile { --headw:44px; --nav:58px; -webkit-tap-highlight-color:transparent; overscroll-behavior:none; }
+.mobile body { font-family:Roboto,"Segoe UI",sans-serif; overscroll-behavior:none; }
+.mobile :is(#layout,#keys,#axis,#toolSelect,#toolMenu,#playerMenu) { display:none; }
+.mobile kbd { font-size:0; } .mobile .more>button kbd { font-size:14px; }
+
+/* Hover gibt es nicht: was am PC beim Zeigen erscheint, ist immer da */
+.mobile .card:hover .pic::after { content:none; }
+.mobile .card .star { display:grid; padding:6px; border-radius:8px; background:rgba(0,0,0,.4); }
+.mobile .card .star .icon { width:14px; height:14px; }
+.mobile .join { width:26px; height:26px; opacity:1; }
+.mobile #lanes:has(.seg.sel) .join { display:none; } /* sonst liegt er über den Griffen */
+.mobile .seg .fade { opacity:0; } .mobile .seg.sel .fade { opacity:1; }
+
+/* Timeline */
+.mobile #scroller { touch-action:pan-x pan-y; overscroll-behavior:contain; scrollbar-width:none; }
+.mobile #ruler { touch-action:none; }
+.mobile .lanehead>div>:not(button:last-child) { display:none; }
+.mobile .lanehead button:last-child { width:36px; height:36px; justify-content:center; padding:0; }
+.mobile .lanehead .cover { display:none; }
+.mobile .seg { touch-action:pan-x pan-y; }
+.mobile .seg:not(.sel) :is(.grip,.vol,.fade) { pointer-events:none; }
+.mobile .seg.sel { overflow:visible; }
+.mobile .seg.sel .grip { width:24px; touch-action:none; border-radius:5px; background:#fff; }
+.mobile .seg.sel .grip.start { left:-20px; } .mobile .seg.sel .grip.end { right:-20px; }
+.mobile .seg.sel .grip::before { left:11px; background:#1c1c1c; }
+.mobile .seg.sel .vol { height:24px; margin-top:-8px; touch-action:none; } .mobile .seg.sel .vol::before { top:12px; }
+.mobile .seg.sel .fade { width:18px; height:18px; margin:-4px 0 0 -9px; touch-action:none; }
+.mobile .seg.sel .fade::after { content:""; position:absolute; inset:-12px; }
+.mobile #playhead::before { width:16px; height:20px; margin-left:-7px; }
+
+/* Vorschau */
+.mobile #screen { touch-action:none; }
+.mobile #box i { width:18px; height:18px; }
+.mobile #box i::after { content:""; position:absolute; inset:-14px; }
+/* Die Ecken sitzen außen, damit kleine Texte in der Mitte greifbar bleiben */
+.mobile #box [data-grab=nw] { left:-15px; top:-15px; } .mobile #box [data-grab=ne] { right:-15px; top:-15px; }
+.mobile #box [data-grab=sw] { left:-15px; bottom:-15px; } .mobile #box [data-grab=se] { right:-15px; bottom:-15px; }
+.mobile #box [data-grab=nw]::after { inset:-14px 0 0 -14px; } .mobile #box [data-grab=ne]::after { inset:-14px -14px 0 0; }
+.mobile #box [data-grab=sw]::after { inset:0 0 -14px -14px; } .mobile #box [data-grab=se]::after { inset:0 -14px -14px 0; }
+.mobile #box [data-grab=turn] { left:calc(50% - 9px); bottom:-44px; }
+
+/* Regler und Felder */
+.mobile input[type=range] { touch-action:pan-y; }
+.mobile input[type=range]:not(.upright)::-webkit-slider-thumb { width:20px; height:20px; margin-top:-9px; border-radius:50%; }
+.mobile :is(input[type=text],input[type=search],input[type=number],input:not([type]),select,textarea) { font-size:16px; } /* darunter zoomt der Browser hinein */
+.mobile .num { width:66px; } .mobile .updown { display:none; } .mobile .num input { padding-right:6px !important; }
+.mobile .keys button { width:30px; height:34px; } .mobile .keys .key { font-size:18px; }
+.mobile .round button,.mobile .chips button { height:34px; padding:0 14px; border-radius:17px; }
+.mobile summary { min-height:42px; }
+.mobile .headtools { gap:14px; } .mobile .reset { padding:8px; }
+
+/* ---------- Großes Tablet ---------- */
+:not(.phone)>#timeline #tools small { display:none; }
+body:not(.phone) #tools button { width:34px; height:34px; }
+body:not(.phone) .group { gap:4px; } body:not(.phone) #goHome { order:-1; }
+
+/* ---------- Kleiner Bildschirm ---------- */
+.mobile:has(.phone) { font-size:13px; }
+.phone { grid-template-columns:minmax(0,1fr) !important; grid-template-rows:50px minmax(0,1fr) minmax(200px,40%) var(--nav) !important; padding:0 !important; font-size:13px; }
+.phone.sheet-library,.phone.sheet-props { grid-template-rows:50px minmax(0,1fr) minmax(230px,52%) var(--nav) !important; }
+.phone .pane { border-radius:0; }
+.phone .split { display:none; }
+.phone header { grid-area:1/1 !important; margin:0; padding:0 8px; gap:6px; }
+.phone :is(.mark,.brand,#autosaved) { display:none; }
+.phone.athome header>:is(.mark,.brand,#x) { display:block; }
+.phone header button { height:38px; min-width:38px; justify-content:center; }
+.phone #goHome .icon { width:22px; height:22px; }
+.phone #menu { order:3; } .phone #export { order:4; height:38px; padding:0 14px; border-radius:19px; }
+.phone #name { position:static; flex:1; width:0; min-width:0; transform:none; text-align:left; font-weight:600; text-overflow:ellipsis; }
+.athome #goHome { display:none; } .phone.athome #name { display:none; }
+
+.phone #stage { grid-area:2/1 !important; grid-template-rows:minmax(0,1fr) 44px; }
+.phone .panehead { display:none; }
+.phone #controls { padding:0 6px; }
+.phone #controls button { min-width:42px; height:42px; justify-content:center; }
+.phone #controls>div:nth-child(2) { gap:10px; } .phone #controls>div:nth-child(2) .icon { width:22px; height:22px; }
+.phone #play .icon { width:28px !important; height:28px !important; }
+.phone :is(#quality,#ratioMenu,#toStart,#meter) { display:none; }
+.phone #now,.phone #total { font-size:11px; } .phone #controls>div:first-child { gap:4px; }
+
+.phone #timeline { grid-area:3/1 !important; min-height:0; }
+.phone #tools { display:flex; flex-wrap:nowrap; justify-content:flex-start; gap:0; height:58px; padding:0 4px; overflow:auto hidden; scrollbar-width:none; }
+.phone #timeline { grid-template-rows:auto 58px minmax(0,1fr); }
+.phone .group { flex:none; gap:0; }
+.phone .group .bar,.phone :is(#zoomOut,#zoomIn,#zoom) { display:none; }
+.phone #tools button { flex-direction:column; justify-content:center; gap:4px; min-width:58px; height:54px; padding:0 4px; }
+.phone #tools .icon { width:20px; height:20px; }
+.phone #tools small { font-size:10.5px; line-height:1; white-space:nowrap; }
+.phone #tools :is(#undo,#redo) { min-width:44px; }
+.phone #mEdit { color:var(--dim); } .phone #mEdit.hot { color:var(--lamp-text); }
+#mMany[aria-pressed=true] { background:var(--lamp); color:var(--lamp-ink); }
+
+/* Leiste unten */
+.phone>#tabs { grid-area:4/1; display:flex; gap:0; padding:0 4px; border:0; border-top:1px solid var(--cut); touch-action:pan-x; }
+.phone>#tabs button { flex:1 0 66px; gap:4px; font-size:10.5px; font-weight:500; color:var(--soft); }
+.phone>#tabs button .icon { width:21px; height:21px; fill:none; }
+.phone>#tabs button.open { color:var(--lamp-text); }
+
+/* Blätter über der Timeline */
+.phone #library,.phone aside { grid-area:3/1 !important; z-index:12; display:none; position:relative; min-height:0; border-radius:14px 14px 0 0; box-shadow:0 -8px 24px rgba(0,0,0,.45); overflow:hidden; animation:sheet .18s ease-out; }
+@keyframes sheet { from { transform:translateY(24px); opacity:.4; } }
+.phone.sheet-library #library { display:grid; grid-template-rows:minmax(0,1fr); }
+.phone.sheet-props aside { display:grid; grid-template-rows:46px auto minmax(0,1fr) auto; }
+.sheetclose { display:none; }
+.phone .sheetclose { display:grid; place-items:center; position:absolute; right:0; top:0; z-index:4; width:48px; height:46px; padding:0; border-radius:0; background:var(--head); }
+.phone .lib { grid-template-columns:minmax(0,1fr); grid-template-rows:46px minmax(0,1fr); }
+.phone #subs { flex-direction:row; align-items:center; gap:6px; padding:0 54px 0 10px; overflow:auto hidden; scrollbar-width:none; border:0; background:var(--head); }
+.phone #subs .entry { height:32px; padding:0 13px; border-radius:16px; font-size:12.5px; }
+.phone #subs .entry[aria-pressed=true] { background:var(--lamp); color:var(--lamp-ink); }
+.phone #subs .child { height:32px; margin:0; padding:0 10px; font-size:12.5px; border-radius:16px; }
+.phone #subs .caret { display:none; }
+.phone #props { padding:0 54px 0 8px; gap:4px; } .phone #props button { padding:0 12px; font-size:13.5px; }
+.phone #propsubs { margin:10px 12px 0; overflow:auto hidden; scrollbar-width:none; } .phone #propsubs button { flex:1 0 auto; height:34px; padding:0 12px; font-size:12.5px; }
+.phone #inspector { padding:8px 14px 24px; }
+.phone .field { min-height:44px; } .phone .field label { font-size:13px; }
+.phone .field:has(.switch) { min-height:46px; }
+.phone #propsfoot button { height:36px; padding:0 14px; }
+.phone #panel { padding:12px 12px 24px; }
+.phone .grid { grid-template-columns:repeat(auto-fill,minmax(76px,1fr)); gap:12px 10px; }
+.phone .grid.wide { grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); }
+.phone .grid.rows { grid-template-columns:1fr; }
+.phone .pill { height:36px; border-radius:18px; padding:0 15px 0 12px !important; font-size:13px !important; gap:6px !important; }
+.phone input[type=search] { height:38px; border-radius:8px; }
+.phone .tool { min-width:38px; height:38px; justify-content:center; }
+.phone #panel>.soft,.phone #panel .soft,.phone #panel .primary { min-height:40px; }
+
+/* Menüs als Blatt von unten */
+.phone #popup { left:8px !important; right:8px; top:auto !important; bottom:8px; max-height:72vh; overflow:auto; padding:8px; border-radius:14px; box-shadow:0 0 0 100vmax rgba(0,0,0,.5); }
+.phone .popup button { height:46px; font-size:15px; white-space:normal; }
+.phone .more>.popup { display:none !important; } .phone .more.open>.popup { display:grid !important; }
+.phone #prefsNav #prefsClose { color:var(--lamp-ink); }
+.phone .more>.popup { position:static; padding:0 0 6px 22px; background:none; box-shadow:none; }
+
+/* Dialoge */
+.phone dialog { width:min(560px,calc(100vw - 20px)) !important; max-width:none; max-height:calc(100vh - 24px); padding:18px; overflow:auto; border-radius:14px; }
+.phone dialog label { grid-template-columns:112px minmax(0,1fr); min-height:44px; margin:2px 0; font-size:14px; }
+.phone dialog :is(input:not([type=checkbox]):not([type=range]):not([type=color]),select) { min-height:40px; width:100%; }
+.phone dialog h2 { font-size:18px; }
+.phone .row { position:sticky; bottom:-18px; margin:14px -18px -18px; padding:12px 18px 18px; background:var(--pane); } .phone .row { flex-wrap:nowrap; gap:8px; } .phone .row button { min-height:44px; padding:0 14px; white-space:nowrap; font-size:15px; border-radius:10px; }
+.phone .exbody { grid-template-columns:1fr; gap:4px; } .phone #exCover { aspect-ratio:auto; height:112px; }
+.phone #prefsDialog { width:100vw !important; height:100vh; max-height:none; border-radius:0; padding:0; }
+.phone #prefsDialog[open] { grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+.phone #prefsNav { flex-direction:row; align-items:center; gap:4px; padding:8px; overflow:auto hidden; scrollbar-width:none; }
+.phone #prefsNav h2 { display:none; } .phone #prefsNav button { flex:none; height:38px; padding:0 14px; border-radius:19px; font-size:14px; }
+.phone #prefsNav #prefsClose { order:-1; margin:0 6px 0 0; }
+.phone #prefsPage { padding:18px 16px 32px; }
+.phone .pref { grid-template-columns:minmax(0,1fr) 150px; min-height:52px; font-size:14px; } .phone .pref:has(.switch) { grid-template-columns:minmax(0,1fr) 40px; }
+.phone .pref small { font-size:12px; }
+.phone .themes { grid-template-columns:repeat(3,1fr); } .phone .swatches button,.phone .swatches input[type=color] { width:40px; height:40px; }
+
+/* Startseite */
+.phone #home { inset:50px 0 0; grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }
+.phone #home nav { flex-direction:row; gap:8px; padding:4px 12px 10px; overflow:auto hidden; scrollbar-width:none; }
+.phone #home nav button { flex:none; height:38px; border-radius:19px; padding:0 14px; background:var(--card); } .phone #home nav button:first-child { display:none; }
+.phone #home .inner { margin:0; padding:14px 14px 28px; border-radius:14px 14px 0 0; }
+.phone .begin { height:104px; border-radius:14px; }
+.phone .headline { flex-wrap:wrap; margin:20px 0 12px; } .phone .headline input[type=search] { order:5; width:100%; margin:0; } .phone .headline .soft { margin-left:auto; }
+.phone .projs { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px 12px; }
+.phone .proj .tool { min-width:40px; height:40px; }
+
+.phone #toast { top:58px; width:max-content; max-width:calc(100vw - 24px); padding:11px 16px; border-radius:12px; font-size:13.5px; }
+
+/* Quer gehalten: Leiste links, Blätter rechts */
+.phone.wide { grid-template-columns:62px minmax(0,1fr) !important; grid-template-rows:44px minmax(0,1fr) minmax(150px,44%) !important; }
+.phone.wide header { grid-area:1/1/2/-1 !important; }
+.phone.wide>#tabs { grid-area:2/1/4/2; flex-direction:column; overflow:hidden auto; border:0; border-right:1px solid var(--cut); touch-action:pan-y; } .phone.wide>#tabs button { flex:0 0 52px; }
+.phone.wide #stage { grid-area:2/2 !important; } .phone.wide #timeline { grid-area:3/2 !important; }
+.phone.wide.sheet-library,.phone.wide.sheet-props { grid-template-columns:62px minmax(0,1fr) minmax(300px,46%) !important; }
+.phone.wide:is(.sheet-library,.sheet-props) :is(#library,aside) { grid-area:2/3/4/4 !important; border-radius:0; }
+.phone.wide #home { inset:44px 0 0; }
+.phone.wide .exbody { grid-template-columns:200px minmax(0,1fr); gap:18px; }
+
+/* Spurkopf und dünne Spuren in Fingergröße */
+.mobile .lanehead>div { width:44px; padding:0 4px; }
+.mobile :is(.lane.text,.lane.effect) { height:34px; } .mobile :is(.lane.text,.lane.effect) .cap { line-height:34px; }
+.mobile .seg.sel .cap { max-width:calc(100% - 8px); overflow:hidden; }

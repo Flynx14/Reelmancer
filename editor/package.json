@@ -1,0 +1,23 @@
+{
+  "name": "reelmancer",
+  "productName": "Reelmancer",
+  "version": "1.0.0",
+  "description": "Eigenstaendiger Videoeditor",
+  "private": true,
+  "type": "module",
+  "main": "main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/core.test.js test/pro.test.js test/neun.test.js",
+    "e2e": "electron . --e2e",
+    "build": "electron-packager . --platform=win32 --arch=x64 --out=.. --overwrite --ignore=test/bilder --no-asar"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.8"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.2"
+  }
+}
+

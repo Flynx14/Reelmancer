@@ -1,0 +1,27 @@
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
+const call = (channel) => (arg) => ipcRenderer.invoke(channel, arg);
+contextBridge.exposeInMainWorld('host', {
+  chooseMedia: call('media:choose'),
+  registerMedia: call('media:register'),
+  pathOf: (file) => webUtils.getPathForFile(file),
+  openProject: call('project:open'),
+  saveProject: call('project:save'),
+  recentList: call('recent:list'), recentAdd: call('recent:add'), recentRemove: call('recent:remove'), recentOpen: call('recent:open'),
+  draftNew: call('draft:new'), draftIs: call('draft:is'), draftCopy: call('draft:copy'), draftRename: call('draft:rename'), draftTrash: call('draft:trash'),
+  closeWindow: call('window:close'), look: call('window:look'), fonts: call('fonts:list'),
+  claudeState: call('claude:state'), claudeSet: call('claude:set'), claudeBundle: call('claude:bundle'), claudeAnswer: call('claude:answer'), onClaude: (fn) => ipcRenderer.on('claude:call', (_e, m) => fn(m)), pathInfo: call('claude:media'),
+  onFlush: (fn) => ipcRenderer.on('flush', () => fn().finally(() => ipcRenderer.send('flushed'))),
+  writeAutosave: call('autosave:write'),
+  readAutosave: call('autosave:read'),
+  chooseLut: call('lut:choose'),
+  writeAsset: call('asset:write'),
+  openSrt: call('srt:open'), saveSrt: call('srt:save'),
+  voices: call('speech:voices'), speak: call('speech:speak'),
+  boardMore: call('board:more'), boardSound: call('board:sound'),
+  makeImage: call('image:make'), openGemini: call('image:gemini'),
+  hasLocalImages: call('image:local'), makeLocalImage: call('image:makeLocal'), stopImage: call('image:stop'), onImageProgress: (fn) => ipcRenderer.on('image:progress', (_e, v) => fn(v)),
+  screens: call('screen:sources'), chooseScreen: call('screen:choose'), assetOpen: call('asset:open'),
+  exportOpen: call('export:open'),
+  exportWrite: call('export:write'),
+  exportClose: call('export:close'),
+});

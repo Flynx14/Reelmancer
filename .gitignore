@@ -1,0 +1,11 @@
+node_modules/
+android-sdk/
+android/build/
+android/ausgabe/
+android/schluessel/
+*.p12
+test/bilder/
+*-win32-x64/
+Bildmodell/
+editor/ki/*
+!editor/ki/LIZENZEN.txt
